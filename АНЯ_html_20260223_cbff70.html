@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Аня</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 0 15px; /* Отступы по бокам для телефона */
+        }
+
+        /* Анимированный красный фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, #4a0000 0%, #000000 80%);
+            opacity: 0.7;
+            z-index: -2;
+        }
+
+        /* Текстура */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(70, 0, 0, 0.15) 0px, rgba(70, 0, 0, 0.15) 2px, transparent 2px, transparent 8px),
+                repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0px, rgba(0, 0, 0, 0.5) 4px, transparent 4px, transparent 12px);
+            pointer-events: none;
+            z-index: -1;
+            animation: creep 20s linear infinite;
+        }
+
+        @keyframes creep {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        .header {
+            width: 100%;
+            padding-top: 40px; /* Уменьшил отступ для телефона */
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 15vw; /* Адаптивный размер под ширину экрана */
+            font-weight: 900;
+            color: #1a0000;
+            letter-spacing: 2px;
+            border-bottom: 3px solid #330000;
+            padding-bottom: 10px;
+            font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+            transform: skew(-3deg) scale(1.1);
+            white-space: nowrap; /* Чтобы не переносилось */
+            
+            /* Мигающая подсветка */
+            text-shadow: 0 0 5px #330000, 0 0 10px #1a0000, 4px 4px 0 #000000, -2px -2px 0 #000000;
+            animation: blinkLight 1.5s infinite ease-in-out;
+        }
+
+        /* Анимация мигания */
+        @keyframes blinkLight {
+            0% {
+                text-shadow: 
+                    0 0 5px #330000,
+                    0 0 10px #1a0000,
+                    0 0 15px #660000,
+                    4px 4px 0 #000000,
+                    -2px -2px 0 #000000;
+            }
+            25% {
+                text-shadow: 
+                    0 0 10px #8b0000,
+                    0 0 20px #ff0000,
+                    0 0 30px #ff4444,
+                    4px 4px 0 #000000,
+                    -2px -2px 0 #000000;
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px #ff0000,
+                    0 0 30px #ff6666,
+                    0 0 45px #ff0000,
+                    4px 4px 0 #000000,
+                    -2px -2px 0 #000000;
+            }
+            75% {
+                text-shadow: 
+                    0 0 10px #8b0000,
+                    0 0 20px #ff0000,
+                    0 0 30px #ff4444,
+                    4px 4px 0 #000000,
+                    -2px -2px 0 #000000;
+            }
+            100% {
+                text-shadow: 
+                    0 0 5px #330000,
+                    0 0 10px #1a0000,
+                    0 0 15px #660000,
+                    4px 4px 0 #000000,
+                    -2px -2px 0 #000000;
+            }
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px 15px; /* Уменьшил padding для телефона */
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Уменьшил расстояние */
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 2px solid #330000;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(50, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            margin-top: 20px;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 18px 10px; /* Уменьшил для телефона */
+            font-size: 2rem;
+            text-align: center;
+            border: 2px solid #330000;
+            border-radius: 15px;
+            background-color: #0a0000;
+            color: #4a0000;
+            font-weight: 600;
+            letter-spacing: 6px; /* Уменьшил для маленьких экранов */
+            box-shadow: 0 0 15px rgba(70, 0, 0, 0.3);
+            outline: none;
+            transition: all 0.3s;
+            text-shadow: 0 0 3px #330000;
+            -webkit-appearance: none; /* Убирает стандартные стили на iOS */
+            border-radius: 15px; /* Для iOS */
+        }
+
+        /* Для совсем маленьких экранов */
+        @media (max-width: 380px) {
+            .code-input {
+                font-size: 1.5rem;
+                letter-spacing: 4px;
+                padding: 15px 8px;
+            }
+            
+            .title {
+                font-size: 13vw;
+            }
+        }
+
+        .code-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(100, 0, 0, 0.5);
+            background-color: #000000;
+            border-color: #4a0000;
+            color: #660000;
+        }
+
+        .code-input::placeholder {
+            letter-spacing: normal;
+            font-size: 1rem;
+            color: #330000;
+        }
+
+        .button {
+            width: 100%;
+            padding: 18px 25px; /* Увеличил для удобного нажатия на телефоне */
+            background: linear-gradient(145deg, #1a0000, #000000);
+            color: #660000;
+            border: 2px solid #330000;
+            border-radius: 10px;
+            font-size: 1.3rem; /* Чуть больше для телефона */
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(50, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            -webkit-appearance: none;
+            min-height: 60px; /* Минимальная высота для удобного нажатия */
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(100, 0, 0, 0.5);
+            background: linear-gradient(145deg, #2a0000, #0a0000);
+            color: #8b0000;
+            border-color: #660000;
+        }
+
+        .button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 10px rgba(50, 0, 0, 0.4);
+        }
+
+        .message {
+            color: #660000;
+            font-size: 1rem;
+            text-align: center;
+            background-color: rgba(10, 0, 0, 0.9);
+            padding: 12px 20px;
+            border-radius: 20px;
+            display: none;
+            border: 1px solid #330000;
+            text-shadow: 0 0 2px #330000;
+            width: 100%;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        /* Кровавые углы - адаптировал для телефона */
+        .blood-corner {
+            position: fixed;
+            width: min(150px, 30vw); /* Адаптивный размер */
+            height: min(150px, 30vw);
+            background: radial-gradient(circle at 30% 30%, #330000, transparent 80%);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .corner1 {
+            top: 0;
+            left: 0;
+            transform: rotate(-45deg);
+        }
+
+        .corner2 {
+            top: 0;
+            right: 0;
+            transform: rotate(45deg);
+        }
+
+        .corner3 {
+            bottom: 0;
+            left: 0;
+            transform: rotate(45deg);
+        }
+
+        .corner4 {
+            bottom: 0;
+            right: 0;
+            transform: rotate(-45deg);
+        }
+
+        /* Для очень маленьких телефонов */
+        @media (max-width: 320px) {
+            .title {
+                font-size: 12vw;
+            }
+            
+            .button {
+                font-size: 1.1rem;
+                padding: 15px 20px;
+                min-height: 55px;
+            }
+            
+            .code-input {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Для больших телефонов и планшетов */
+        @media (min-width: 600px) {
+            .title {
+                font-size: 5rem; /* Фиксированный размер на больших экранах */
+            }
+            
+            .search-container {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кровавые углы -->
+    <div class="blood-corner corner1"></div>
+    <div class="blood-corner corner2"></div>
+    <div class="blood-corner corner3"></div>
+    <div class="blood-corner corner4"></div>
+
+    <div class="header">
+        <div class="title">АНЯ</div>
+    </div>
+
+    <div class="search-container">
+        <input type="text" class="code-input" id="codeInput" placeholder="****" maxlength="4" inputmode="numeric" autocomplete="off">
+        <button class="button" id="searchBtn">найти</button>
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        // Объект с кодами и ссылками
+        const links = {
+            '6969': 'file:///C:/Users/%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9/Downloads/%D0%B8%D0%B8%20%D1%84%D1%84_html_20260223_3040d0.html',
+            '1234': 'file:///C:/Users/%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9/Downloads/%D0%BD%D0%B0%D0%B4%D0%BE%D0%B7%D0%BD%D0%B0%D1%82%D1%8C_html_20260223_02cc60.html'
+        };
+
+        // Функция для поиска по коду
+        function searchCode() {
+            const input = document.getElementById('codeInput');
+            const message = document.getElementById('message');
+            const code = input.value.trim();
+            
+            message.classList.remove('show');
+            
+            if (code.length !== 4) {
+                message.textContent = '4 цифры нужно';
+                message.classList.add('show');
+                return;
+            }
+            
+            if (links[code]) {
+                window.open(links[code], '_blank');
+                input.value = '';
+            } else {
+                message.textContent = 'нет такого кода';
+                message.classList.add('show');
+            }
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', searchCode);
+
+        document.getElementById('codeInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchCode();
+            }
+        });
+
+        document.getElementById('codeInput').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        
+        // Убираем автоувеличение на iOS при фокусе
+        document.getElementById('codeInput').style.fontSize = '2rem';
+    </script>
+</body>
+</html>
